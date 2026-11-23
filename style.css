@@ -1,0 +1,114 @@
+
+:root {
+    color: #1f2937;
+    background: #eef2f7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(31, 41, 55, 0.12);
+}
+
+h1,
+h2 {
+    margin-top: 0;
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.menu-button {
+    padding: 10px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    color: #2563eb;
+    background: #fff;
+    cursor: pointer;
+}
+
+.menu-button.active {
+    color: #fff;
+    background: #2563eb;
+}
+
+.controls {
+    margin-bottom: 24px;
+}
+
+.controls label {
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.controls select {
+    min-width: 160px;
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+}
+
+.student-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.student-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 68px;
+    padding: 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+}
+
+.student-number {
+    color: #64748b;
+}
+
+.student-meta {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.loading,
+.empty,
+.error {
+    grid-column: 1 / -1;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px;
+        border-radius: 0;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+}
