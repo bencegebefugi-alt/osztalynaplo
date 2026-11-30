@@ -17,6 +17,7 @@ function generateStudents(): array
                 : DATA['firstnames']['women'];
 
             $students[] = [
+                'id' => bin2hex(random_bytes(8)),
                 'firstName' => $firstNames[array_rand($firstNames)],
                 'lastName' => DATA['lastnames'][array_rand(DATA['lastnames'])],
                 'class' => $className,
@@ -34,6 +35,12 @@ function getStudents(): array
         $_SESSION['students'] = generateStudents();
     }
 
+    foreach ($_SESSION['students'] as &$student) {
+        if (!isset($student['id'])) {
+            $student['id'] = bin2hex(random_bytes(8));
+        }
+    }
+    unset($student);
+
     return $_SESSION['students'];
 }
-

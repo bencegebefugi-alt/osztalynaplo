@@ -71,7 +71,7 @@ h2 {
 
 .student-card {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     min-height: 68px;
     padding: 12px;
@@ -80,7 +80,28 @@ h2 {
 }
 
 .student-number {
+    padding-top: 4px;
     color: #64748b;
+}
+
+.student-button {
+    flex: 1;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.student-button:hover strong,
+.student-button:focus-visible strong {
+    color: #2563eb;
+}
+
+.student-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
 }
 
 .student-meta {
@@ -88,6 +109,62 @@ h2 {
     margin-top: 4px;
     color: #64748b;
     font-size: 0.9rem;
+}
+
+.student-details-container {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+.student-card:has(.student-details-container:not([hidden])) {
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+}
+
+.student-details {
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.student-details h3 {
+    margin: 0 0 12px;
+}
+
+.average-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #eff6ff;
+}
+
+.average-summary strong {
+    color: #1d4ed8;
+}
+
+.grade-table-wrapper {
+    overflow-x: auto;
+}
+
+.grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.grade-table th,
+.grade-table td {
+    padding: 9px;
+    border: 1px solid #dbe2ea;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.grade-table thead {
+    background: #f8fafc;
 }
 
 .loading,
@@ -110,5 +187,9 @@ h2 {
 
     .menu {
         flex-direction: column;
+    }
+
+    .student-card:has(.student-details-container:not([hidden])) {
+        grid-column: 1;
     }
 }
